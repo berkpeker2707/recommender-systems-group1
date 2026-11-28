@@ -15,7 +15,7 @@ def _setup_logging(out_dir: Path):
     (out_dir / "logs").mkdir(parents=True, exist_ok=True)
     console = logging.StreamHandler(sys.stdout)
     console.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
-    file = logging.FileHandler(out_dir / "logs" / "run.log", mode="w")
+    file = logging.FileHandler(out_dir / "logs" / "run.log", mode="w", encoding="utf-8")
     file.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
     logging.basicConfig(level=logging.INFO, handlers=[console, file])
     # matplotlib's one-off "building the font cache" warning would make the log machine-dependent
