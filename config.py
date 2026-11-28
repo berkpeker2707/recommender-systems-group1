@@ -42,3 +42,12 @@ SEEDS = [42, 43, 44, 45, 46]
 HEAD_ITEM_SHARE = 0.2
 # sparsity ablation: keep this share of the training ratings (drawn at random, once per seed)
 SPARSITY_FRACTIONS = [1.0, 0.5, 0.2]
+
+# ---------------------------------------------------------------- Part 3, Track A (diversity)
+# the base recommender: the best Part 2 model (results/part2_models.csv)
+PART3_BASE_MODEL = {"similarity": "adjusted_cosine", "k": 50}
+PART3_CANDIDATE_POOL = 100 # MMR re-ranks each user's 100 best unseen movies
+# MMR trade-off: 1.0 = the plain base ranking, 0.0 = diversity only
+MMR_LAMBDAS = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0]
+MMR_DISAGGREGATED_LAMBDAS = [1.0, 0.5] # the lambdas that get the per-group breakdown
+CALIBRATION_ALPHA = 0.01 # smoothing in the calibration error, so the KL never divides by 0
