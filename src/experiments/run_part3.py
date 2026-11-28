@@ -33,6 +33,7 @@ from src.evaluation.evaluate_model import evaluate_lists
 from src.experiments.run_part2 import FAMILY_INFO, _evaluation_data
 from src.models.item_knn import ItemKNN
 from src.models.mmr import mmr_rerank
+from src.plot_part3 import plot_frontier
 from src.save_results import build_result_row, save_results_csv
 from src.split_data import split_ratings_by_time
 
@@ -215,3 +216,4 @@ def run_part3(data_dir, out_dir):
         .to_string(index=False),
     )
     save_results_csv(result_rows, out_dir / "results.csv", part=3)
+    plot_frontier(tradeoff_table, out_dir / "figures" / "part3_frontier.png")
