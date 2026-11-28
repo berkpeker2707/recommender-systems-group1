@@ -93,3 +93,14 @@ Part,Split,Model,Variant / settings,Similarity,k,Precision@10,Recall@10,NDCG@10,
 2,test,bpr_f64_reg0.03,"{""epochs"": 10, ""factors"": 64, ""lr"": 0.05, ""reg"": 0.03, ""seed"": 45}",,,0.18562,0.06004,0.20298,0.01327,0.15194,45,1154
 2,test,bpr_f64_reg0.03,"{""epochs"": 10, ""factors"": 64, ""lr"": 0.05, ""reg"": 0.03, ""seed"": 46}",,,0.18925,0.06416,0.21055,0.01348,0.15400,46,1154
 2,test,content_centered_year0.25,"{""profile"": ""centered"", ""year_weight"": 0.25}",,,0.02938,0.00873,0.03014,0.00485,0.43343,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda1.0,"{""k"": 50, ""lambda"": 1.0, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.20043,0.06503,0.21851,0.01405,0.14293,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.9,"{""k"": 50, ""lambda"": 0.9, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.20078,0.06462,0.21910,0.01406,0.14216,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.8,"{""k"": 50, ""lambda"": 0.8, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.20139,0.06763,0.21972,0.01391,0.14139,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.7,"{""k"": 50, ""lambda"": 0.7, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.19705,0.06626,0.21696,0.01375,0.14010,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.6,"{""k"": 50, ""lambda"": 0.6, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.19523,0.06488,0.21506,0.01362,0.14345,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.5,"{""k"": 50, ""lambda"": 0.5, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.19168,0.06175,0.21103,0.01348,0.14422,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.4,"{""k"": 50, ""lambda"": 0.4, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.17955,0.05535,0.20105,0.01302,0.14370,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.3,"{""k"": 50, ""lambda"": 0.3, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.16664,0.04969,0.19010,0.01251,0.15040,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.2,"{""k"": 50, ""lambda"": 0.2, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.15607,0.04702,0.18166,0.01208,0.15478,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.1,"{""k"": 50, ""lambda"": 0.1, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.15052,0.04459,0.17708,0.01187,0.15967,42,1154
+3,test,item_knn_adjusted_cosine_k50_mmr_lambda0.0,"{""k"": 50, ""lambda"": 0.0, ""pool"": 100, ""similarity"": ""adjusted_cosine""}",adjusted_cosine,50,0.12305,0.03338,0.14439,0.01058,0.15761,42,1154
