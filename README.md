@@ -1,6 +1,6 @@
 # Recommender Systems Course Project — Group 1
 
-MovieLens 1M recommender project, Parts 1 and 2. Team: Farzana, Berk Peker, Emil.
+MovieLens 1M recommender project, Parts 1 to 3. Team: Farzana, Berk Peker, Emil.
 Report and results workbook: `results/(Group 1) Recommender_Systems_*`.
 Decisions and open questions: `docs/PLAN.md`. Part 2 explained step by step: `docs/PART2_WALKTHROUGH.md`.
 
@@ -16,7 +16,7 @@ uv run --python 3.11 --with-requirements requirements.txt run_all.py
 ```
 
 This downloads Python 3.11 if needed, installs the exact package versions from `requirements.txt` and
-runs the whole project (about 5 minutes: Part 1 ~15 s, Part 2 ~5 min). It needs
+runs the whole project (about 5 minutes: Part 1 ~15 s, Part 2 ~5 min, Part 3 ~10 s). It needs
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or
 `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
@@ -165,6 +165,37 @@ affected and ranks first at 50% and 20%.
 - Tests: `tests/test_models.py` (each model checked against a hand-calculated example)
 - Results: `results/part2_models.csv`, `part2_disaggregated.csv`, `part2_sparsity.csv`,
   `results/figures/part2_*.png`; every validation and test run is also in `results/results.csv`
+
+## Part 3, Track A: diversity
+
+```bash
+uv run --python 3.11 --with-requirements requirements.txt run_all.py --parts 3
+```
+
+This runs only Part 3 (about 10 s); `--parts` takes any of `1 2 3` and defaults to all three.
+`results/logs/run.log` is rewritten by every run, so after `--parts 3` it only holds the Part 3 lines.
+
+- **Base recommender:** the best Part 2 model, item-kNN (adjusted cosine, k = 50), fitted on train +
+  validation.
+- **Re-ranker:** MMR (Lecture 5.1, slides 7 and 9; `src/models/mmr.py`). It builds each top-10 one movie
+  at a time from the user's 100 best unseen movies, always taking the movie with the highest
+  λ · relevance − (1 − λ) · (highest similarity to a movie already in the list). Relevance is the item-kNN
+  score, min-max scaled to [0, 1] inside each user's pool, so that λ means the same for every user.
+- **Item distance:** Jaccard distance on genre sets, 1 − |A ∩ B| / |A ∪ B|, over the 18 MovieLens genres.
+  The same measure is used inside MMR (as similarity) and for the intra-list diversity.
+- **λ grid:** 1.0, 0.9, …, 0.0 (`MMR_LAMBDAS` in `config.py`). λ = 1 is the unmodified item-kNN ranking,
+  λ = 0 is diversity only.
+- **Metrics** (`src/evaluation/beyond_accuracy.py`): P@10, R@10, NDCG@10 and catalogue coverage as before,
+  plus intra-list diversity (mean genre distance over the 45 pairs of a top-10), Gini of how often each
+  movie is recommended (over all 3,883 movies), calibration error (Steck 2018: KL divergence between the
+  genre shares of the user's training ratings and of the list, α = 0.01) and the long-tail share of list
+  slots.
+- **Output:** `results/part3_tradeoff.csv` (one row per λ, the columns of the workbook tab "Part 3A -
+  Diversity"), `results/part3_disaggregated.csv` (λ = 1 and λ = 0.5 per user group, movie group and test
+  period), `results/figures/part3_frontier.png`; every run is also in `results/results.csv` (Part 3).
+- **Tests:** `tests/test_beyond_accuracy.py`, `tests/test_mmr.py` (hand-calculated examples).
+
+![accuracy-diversity frontier](results/figures/part3_frontier.png)
 
 ## Reproducibility details
 
