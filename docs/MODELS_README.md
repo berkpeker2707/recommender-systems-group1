@@ -4,18 +4,18 @@ Use this file when somebody says "show me the code". Every model has the same fo
 
 | Model | File | Final setting | Show these lines first |
 |---|---|---|---|
-| Most Popular | [most_popular.py](recommender-systems-group1/src/models/most_popular.py) | ratings of 4 or 5, all time | 42 and 47 |
-| Item-kNN | [item_knn.py](recommender-systems-group1/src/models/item_knn.py) | adjusted cosine, k = 50 | 38–45 and 84 |
-| User-kNN | [user_knn.py](recommender-systems-group1/src/models/user_knn.py) | Pearson, k = 200 | 45–49 and 73 |
-| BPR | [bpr.py](recommender-systems-group1/src/models/bpr.py) | 10 epochs, regularization 0.03 | 63–76 |
-| Content-based | [content_based.py](recommender-systems-group1/src/models/content_based.py) | centered, decade weight 0.25 | 41, 60 and 64 |
-| MMR (Part 3, not a model: it re-orders a list) | [mmr.py](recommender-systems-group1/src/models/mmr.py) | λ = 0.8 | 28 and 35–42 |
+| Most Popular | [most_popular.py](../src/models/most_popular.py) | ratings of 4 or 5, all time | 42 and 47 |
+| Item-kNN | [item_knn.py](../src/models/item_knn.py) | adjusted cosine, k = 50 | 38–45 and 84 |
+| User-kNN | [user_knn.py](../src/models/user_knn.py) | Pearson, k = 200 | 45–49 and 73 |
+| BPR | [bpr.py](../src/models/bpr.py) | 10 epochs, regularization 0.03 | 63–76 |
+| Content-based | [content_based.py](../src/models/content_based.py) | centered, decade weight 0.25 | 41, 60 and 64 |
+| MMR (Part 3, not a model: it re-orders a list) | [mmr.py](../src/models/mmr.py) | λ = 0.8 | 28 and 35–42 |
 
 ## What all models share
 
-Every model is a class that inherits from `Recommender` in [base.py](recommender-systems-group1/src/models/base.py) and has three functions. `fit()` learns from the training ratings. `score()` returns a table with one row per user and one column per movie, where a higher score means "recommend earlier". `params()` returns the settings, so that they can be saved in `results.csv`. Because of this, the same evaluation code works for every model.
+Every model is a class that inherits from `Recommender` in [base.py](../src/models/base.py) and has three functions. `fit()` learns from the training ratings. `score()` returns a table with one row per user and one column per movie, where a higher score means "recommend earlier". `params()` returns the settings, so that they can be saved in `results.csv`. Because of this, the same evaluation code works for every model.
 
-The models do not make the top 10 themselves. [evaluate_model.py](recommender-systems-group1/src/evaluation/evaluate_model.py#L13) does it for all of them: it gives the movies a user has already rated a score of −infinity, sorts the rest and takes the first 10. If two movies have the same score, the one with the lower index comes first.
+The models do not make the top 10 themselves. [evaluate_model.py](../src/evaluation/evaluate_model.py#L13) does it for all of them: it gives the movies a user has already rated a score of −infinity, sorts the rest and takes the first 10. If two movies have the same score, the one with the lower index comes first.
 
 ```python
 scores = np.asarray(model.score(users), dtype=np.float64)
@@ -26,11 +26,11 @@ scores[seen_movies[users].nonzero()] = -np.inf
 return np.argsort(-scores, axis=1, kind="stable")[:, :list_size]
 ```
 
-Many models start from a user × movie table, made by `build_user_movie_matrix()` in [split_data.py](recommender-systems-group1/src/split_data.py). With `"binary"` a rated movie is 1. With `"rating"` it is the number of stars. The table is **sparse**: it stores only the filled cells, because about 96% are empty.
+Many models start from a user × movie table, made by `build_user_movie_matrix()` in [split_data.py](../src/split_data.py). With `"binary"` a rated movie is 1. With `"rating"` it is the number of stars. The table is **sparse**: it stores only the filled cells, because about 96% are empty.
 
 ## How config.py reaches a model
 
-`config.py` only holds values. In [run_part2.py](recommender-systems-group1/src/experiments/run_part2.py#L57), `GRIDS` builds all combinations from them. `_build_model()` then creates a model from one combination. This is the BPR case:
+`config.py` only holds values. In [run_part2.py](../src/experiments/run_part2.py#L57), `GRIDS` builds all combinations from them. `_build_model()` then creates a model from one combination. This is the BPR case:
 
 ```python
 case "bpr":
@@ -64,7 +64,7 @@ MOST_POPULAR_VARIANTS = {
 }
 ```
 
-**Code: fit()** ([line 23](recommender-systems-group1/src/models/most_popular.py#L23))
+**Code: fit()** ([line 23](../src/models/most_popular.py#L23))
 
 ```python
 def fit(self, training_ratings: pd.DataFrame, _n_users: int, n_movies: int) -> Self:
@@ -92,7 +92,7 @@ def fit(self, training_ratings: pd.DataFrame, _n_users: int, n_movies: int) -> S
 
 Line 25 marks the ratings of 4 or 5. Lines 32–40 choose which ratings are counted, depending on the version. Line 42 does the real work: `np.bincount` counts how many times each movie index appears. The 90-day window ends at the last training rating, not today.
 
-**Code: score()** ([line 47](recommender-systems-group1/src/models/most_popular.py#L47))
+**Code: score()** ([line 47](../src/models/most_popular.py#L47))
 
 ```python
 def score(self, user_indices: np.ndarray) -> np.ndarray:
@@ -121,7 +121,7 @@ ITEM_KNN_SIMILARITY_MEASURES = ["cosine", "jaccard", "adjusted_cosine"]
 
 k is how many similar movies each movie keeps.
 
-**Code: similarity** ([line 23](recommender-systems-group1/src/models/item_knn.py#L23))
+**Code: similarity** ([line 23](../src/models/item_knn.py#L23))
 
 ```python
 match similarity_measure:
@@ -160,7 +160,7 @@ def _cosine_from_dot_products(dot_products: np.ndarray) -> np.ndarray:
 
 The `1e-12` prevents a division by zero for movies without ratings.
 
-**Code: keep k neighbours** ([line 53](recommender-systems-group1/src/models/item_knn.py#L53))
+**Code: keep k neighbours** ([line 53](../src/models/item_knn.py#L53))
 
 ```python
 n_movies = similarity.shape[0]
@@ -177,7 +177,7 @@ return neighbors
 
 Line 57 finds the k most similar movies of each row. `argpartition` is faster than a full sort, because we do not need the neighbours in order. Line 59 sets negative similarities to 0, so a movie can have fewer than k neighbours.
 
-**Code: score()** ([line 84](recommender-systems-group1/src/models/item_knn.py#L84))
+**Code: score()** ([line 84](../src/models/item_knn.py#L84))
 
 ```python
 def score(self, user_indices: np.ndarray) -> np.ndarray:
@@ -206,7 +206,7 @@ USER_KNN_NEIGHBOR_COUNTS = [10, 20, 50, 100, 200]
 USER_KNN_SIMILARITY_MEASURES = ["cosine", "jaccard", "pearson"]
 ```
 
-**Code: fit()** ([line 25](recommender-systems-group1/src/models/user_knn.py#L25))
+**Code: fit()** ([line 25](../src/models/user_knn.py#L25))
 
 ```python
 def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Self:
@@ -229,7 +229,7 @@ def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Se
 
 There are two tables. `rated_matrix` is always 0/1 and is used for the score. `compare_matrix` is used for the similarity: it is the same 0/1 table for cosine and Jaccard, and stars minus the user's average for Pearson (lines 30–36). Line 39 calculates the length of each user's row.
 
-**Code: score()** ([line 42](recommender-systems-group1/src/models/user_knn.py#L42))
+**Code: score()** ([line 42](../src/models/user_knn.py#L42))
 
 ```python
 user_indices = np.asarray(user_indices)
@@ -290,7 +290,7 @@ BPR_REGULARIZATIONS = [0.001, 0.003, 0.01, 0.03, 0.1] # tuned: penalty on large 
 
 The first two are fixed and the last two are tuned. The batch size (1,000) is not in `config.py`; it is a default value in the class, on line 25.
 
-**Code: fit()** ([line 32](recommender-systems-group1/src/models/bpr.py#L32))
+**Code: fit()** ([line 32](../src/models/bpr.py#L32))
 
 ```python
 def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Self:
@@ -322,7 +322,7 @@ def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Se
 
 Lines 35–37 give the vectors small random values and the biases 0. Line 42 makes a table that says which movies each user rated. Each epoch goes over all ratings once, in a new random order (line 46), in batches of 1,000. Line 51 picks a random movie *j* for each rating, and lines 52–54 draw again if the user has already rated it. Line 55 does the learning.
 
-**Code: one learning step** ([line 58](recommender-systems-group1/src/models/bpr.py#L58))
+**Code: one learning step** ([line 58](../src/models/bpr.py#L58))
 
 ```python
 p_u, q_i, q_j = self.user_factors[u], self.movie_factors[i], self.movie_factors[j]
@@ -346,7 +346,7 @@ np.add.at(self.movie_bias, j, learning_rate * (-weight[:, 0] - regularization * 
 
 Line 63 is how much higher *i* scores than *j*. Line 65 turns this into a weight between 0 and 1: if *i* is already far above *j* the weight is almost 0, and if it is below the weight is large. Then everything moves a little: the user vector moves towards *i* and away from *j*, the bias of *i* goes up, the bias of *j* goes down, and the regularization part pulls every number towards 0. The difference in line 63 is `p_u · q_i + b_i − (p_u · q_j + b_j)`, written in a shorter way.
 
-**Code: score()** ([line 79](recommender-systems-group1/src/models/bpr.py#L79))
+**Code: score()** ([line 79](../src/models/bpr.py#L79))
 
 ```python
 def score(self, user_indices: np.ndarray) -> np.ndarray:
@@ -376,7 +376,7 @@ CONTENT_YEAR_WEIGHTS = [0.0, 0.25, 0.5, 1.0, 2.0]  # 0 = genres only
 CONTENT_PROFILE_WEIGHTINGS = ["centered", "liked", "all"]
 ```
 
-**Code: fit()** ([line 40](recommender-systems-group1/src/models/content_based.py#L40))
+**Code: fit()** ([line 40](../src/models/content_based.py#L40))
 
 ```python
 def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Self:
@@ -403,9 +403,9 @@ def fit(self, training_ratings: pd.DataFrame, n_users: int, n_movies: int) -> Se
     return self
 ```
 
-Line 41 puts 18 genre columns and 7 decade columns next to each other, after multiplying the decades by `year_weight`. These columns come from `build_movie_features()` in [load_data.py](recommender-systems-group1/src/data/load_data.py). Lines 46–58 decide how much each rated movie counts: *centered* is the stars minus the user's average, *liked* is 1 for 4–5 stars and 0 otherwise, and *all* is always 1. Line 60 makes the profiles: for each user, the sum of weight × movie vector.
+Line 41 puts 18 genre columns and 7 decade columns next to each other, after multiplying the decades by `year_weight`. These columns come from `build_movie_features()` in [load_data.py](../src/data/load_data.py). Lines 46–58 decide how much each rated movie counts: *centered* is the stars minus the user's average, *liked* is 1 for 4–5 stars and 0 otherwise, and *all* is always 1. Line 60 makes the profiles: for each user, the sum of weight × movie vector.
 
-**Code: score()** ([line 63](recommender-systems-group1/src/models/content_based.py#L63))
+**Code: score()** ([line 63](../src/models/content_based.py#L63))
 
 ```python
 def _unit_rows(matrix: np.ndarray) -> np.ndarray:
@@ -441,7 +441,7 @@ CALIBRATION_ALPHA = 0.01 # smoothing in the calibration error, so the KL never d
 
 λ = 0.8 is not in `config.py` as a final value. All 11 values are run, and we chose 0.8 from the test results, which is a limitation.
 
-**Code: mmr_rerank()** ([line 13](recommender-systems-group1/src/models/mmr.py#L13))
+**Code: mmr_rerank()** ([line 13](../src/models/mmr.py#L13))
 
 ```python
 def mmr_rerank(
@@ -483,13 +483,13 @@ Line 18 removes the movies the user has already rated. Line 23 takes the 100 bes
 
 **Why update `max_similarity` instead of calculating it again?** Only the movie that was just picked can raise the highest similarity. Comparing with that one movie gives the same result with less work.
 
-**Where does the genre similarity come from?** From `genre_jaccard_similarity()` in [beyond_accuracy.py](recommender-systems-group1/src/evaluation/beyond_accuracy.py): shared genres divided by all genres the two movies have together.
+**Where does the genre similarity come from?** From `genre_jaccard_similarity()` in [beyond_accuracy.py](../src/evaluation/beyond_accuracy.py): shared genres divided by all genres the two movies have together.
 
 ---
 
 ## How do we know the code is right?
 
-The tests in [tests](recommender-systems-group1/tests) use small examples that can be calculated by hand. `test_models.py` checks user-kNN and content-based on worked examples, and checks that BPR learns two groups with different tastes. `test_mmr.py` checks MMR, also that λ = 1 gives the same lists as item-kNN. There is no test file only for Most Popular, and item-kNN is only used inside the MMR test. To run them: `python -m pytest tests -q`.
+The tests in [tests](../tests) use small examples that can be calculated by hand. `test_models.py` checks user-kNN and content-based on worked examples, and checks that BPR learns two groups with different tastes. `test_mmr.py` checks MMR, also that λ = 1 gives the same lists as item-kNN. There is no test file only for Most Popular, and item-kNN is only used inside the MMR test. To run them: `python -m pytest tests -q`.
 
 ## Did you use a library?
 
