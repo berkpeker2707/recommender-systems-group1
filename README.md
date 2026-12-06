@@ -2,7 +2,7 @@
 
 MovieLens 1M recommender project, Parts 1 to 3. Team: Farzana, Berk Peker, Emil.
 Report and results workbook: `results/(Group 1) Recommender_Systems_*`.
-Decisions and open questions: `docs/PLAN.md`. Part 2 explained step by step: `docs/PART2_WALKTHROUGH.md`.
+Plain-language guides: `docs/PART1_BASELINES_README.md`, `docs/PART2_MODELS_README.md`, `docs/PART3_MMR_README.md`, `docs/MODELS_README.md` (the code of each model) and `docs/CODE_WORKFLOW_README.md` (which function calls which).
 
 ## Quick start: reproduce everything
 
